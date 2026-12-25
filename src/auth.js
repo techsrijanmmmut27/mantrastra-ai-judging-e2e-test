@@ -1,4 +1,4 @@
 export function isTokenValid(token, nowSec) {
-  // BUG: ignores token.exp
-  return Boolean(token && token.sub);
+  if (!token || !token.sub || typeof token.exp !== 'number') return false;
+  return token.exp > nowSec;
 }
